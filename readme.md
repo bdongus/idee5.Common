@@ -100,6 +100,9 @@ Moved localizable strings to internal resource file.
 * nuget updates
 ### 5.0.0
 * Upgrade to .NET 10
+### 5.0.1
+* nuget updates
+* Update to XUnit v3
 ## Release notes idee5.Common.Data
 ### 1.0.0
 Initial release
@@ -212,3 +215,5 @@ Nullable support in IAuditedEntity
 * Ability to register handlers only from a specific 
 ## 3.0.0
 * Upgrade to .NET 10
+## 3.0.1
+* nuget updates

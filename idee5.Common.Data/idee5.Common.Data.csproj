@@ -14,9 +14,9 @@
     <Authors>Bernd Dongus</Authors>
     <Company>idee5 GmbH</Company>
     <Description>Data access abstractions used by idee5</Description>
-    <Copyright>Copyright © 2017 - 2025</Copyright>
+    <Copyright>Copyright © 2017 - 2026</Copyright>
     <PackageTags>idee5</PackageTags>
-    <Version>3.0.0</Version>
+    <Version>3.0.1</Version>
     <PackageReleaseNotes>Check the readme</PackageReleaseNotes>
     <RepositoryUrl>https://github.com/bdongus/idee5.Common</RepositoryUrl>
     <Nullable>enable</Nullable>
@@ -43,14 +43,17 @@
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
-      <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.0" />
+      <PackageReference Include="Microsoft.Bcl.AsyncInterfaces" Version="10.0.16" />
   </ItemGroup>
+  <!-- For netstandard2.0, we need an explicit System.Text.Json reference since it's not built-in -->
+  <!-- CVEs in 11.0.1 affect all recent versions. Using 10.0.1 as it's more stable than 11.x -->
+  <!-- For net10.0+, consider using the built-in System.Text.Json by removing this reference -->
   <ItemGroup>
-    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.0" />
-    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.0" />
-    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="10.0.16" />
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="10.0.16" />
     <PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" />
-    <PackageReference Include="System.Text.Json" Version="10.0.0" />
+    <PackageReference Include="System.Text.Json" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>

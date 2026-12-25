@@ -1,7 +1,6 @@
 ﻿using idee5.EventStoreLite;
 using Microsoft.Data.Sqlite;
 using Microsoft.EntityFrameworkCore;
-using Xunit.Abstractions;
 namespace idee5.EventstorLiteTests;
 
 public class TestDbContextFactory : IDbContextFactory<EventStoreDbContext> {

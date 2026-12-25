@@ -6,20 +6,19 @@ using System.Collections.Immutable;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
-using VerifyMSTest;
 
 namespace idee5.SoureGeneratorTests;
 /// <summary>
 /// The command generator tests.
 /// </summary>
 [TestClass]
-public class CommandGeneratorTests : VerifyBase {
+public class CommandGeneratorTests {
     /// <summary>
     /// Can generate sources.
     /// </summary>
     /// <returns>A Task.</returns>
     [TestMethod]
-    public Task CanGenerateSources() {
+    public void CanGenerateSources() {
         // Arrange
         const string sourceFileName = "../../../TestClass.cs";
         var source = File.ReadAllText(sourceFileName);
@@ -37,13 +36,12 @@ public class CommandGeneratorTests : VerifyBase {
         SyntaxTree syntaxTree = CSharpSyntaxTree.ParseText(source);
         var references = AppDomain.CurrentDomain.GetAssemblies()
                             .Where(assembly => !assembly.IsDynamic)
-                            .Select(assembly => MetadataReference
-                                                .CreateFromFile(assembly.Location))
+                            .Select(assembly => MetadataReference.CreateFromFile(assembly.Location))
                             .Cast<MetadataReference>();
         // Create a Roslyn compilation for the syntax tree.
         CSharpCompilation compilation = CSharpCompilation.Create(
             assemblyName: "Tests",
-            syntaxTrees: new[] { syntaxTree },
+            syntaxTrees: [syntaxTree],
             references: references
             );
 
@@ -51,7 +49,7 @@ public class CommandGeneratorTests : VerifyBase {
         driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out var outputCompilation, out var diagnostics);
 
         // Assert
-        return Verify(driver);
+        Assert.IsEmpty(diagnostics);
     }
 
     /// <summary>
@@ -71,13 +69,12 @@ public class CommandGeneratorTests : VerifyBase {
         // collect the referenced assemblies
         var references = AppDomain.CurrentDomain.GetAssemblies()
                             .Where(assembly => !assembly.IsDynamic)
-                            .Select(assembly => MetadataReference
-                                                .CreateFromFile(assembly.Location))
+                            .Select(assembly => MetadataReference.CreateFromFile(assembly.Location))
                             .Cast<MetadataReference>();
         // Create a Roslyn compilation for the syntax tree.
         CSharpCompilation compilation = CSharpCompilation.Create(
             assemblyName: "Tests",
-            syntaxTrees: new[] { syntaxTree },
+            syntaxTrees: [syntaxTree],
             references: references
             );
 
@@ -85,7 +82,7 @@ public class CommandGeneratorTests : VerifyBase {
         driver = driver.RunGeneratorsAndUpdateCompilation(compilation, out var outputCompilation, out var diagnostics);
 
         // Assert
-        Assert.AreEqual(diagnostics.Length, 1);
-        Assert.AreEqual(diagnostics.First().Id, "I50002");
+        Assert.HasCount(1, diagnostics);
+        Assert.AreEqual("I50002", diagnostics.First().Id);
     }
 }

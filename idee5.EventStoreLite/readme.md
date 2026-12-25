@@ -10,8 +10,10 @@ In those cases a lightweight, but extensible, path might be a good start.Which i
 ## 1.0.2
 - nuget / security updates
 ## 1.0.3
-* nuget / security updates
+- nuget / security updates
 ## 1.0.4
-* nuget / security updates
+- nuget / security updates
 ## 2.0.0
-* Upgrade to .NET 10 / EFCore 10
+- Upgrade to .NET 10 / EFCore 10
+## 2.0.1
+- nuget / security updates

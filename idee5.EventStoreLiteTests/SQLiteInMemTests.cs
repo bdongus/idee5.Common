@@ -3,7 +3,6 @@ using CQRSlite.Events;
 using CQRSlite.Snapshotting;
 using idee5.EventStoreLite;
 using Microsoft.Data.Sqlite;
-using Xunit.Abstractions;
 
 namespace idee5.EventstorLiteTests;
 

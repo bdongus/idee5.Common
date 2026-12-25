@@ -9,3 +9,5 @@
 - nuget / security updates
 ## 2.0.0
 - Upgrade to .NET 10 / EF Core 10
+## 2.0.1
+- nuget / security updates

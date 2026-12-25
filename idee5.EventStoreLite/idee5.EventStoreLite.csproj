@@ -6,8 +6,8 @@
     <Nullable>enable</Nullable>
     <Authors>Bernd Dongus</Authors>
     <Company>idee5 GmbH</Company>
-    <Version>2.0.0</Version>
-    <Copyright>Copyright © 2024 - 2025</Copyright>
+    <Version>2.0.1</Version>
+    <Copyright>Copyright © 2024 - 2026</Copyright>
     <PackageIcon>idee5 nuget icon.png</PackageIcon>
     <RepositoryUrl>https://github.com/bdongus/idee5.Common</RepositoryUrl>
     <PackageTags>idee5;EventStore;CQRSlite</PackageTags>
@@ -16,7 +16,7 @@
     <PackageReadmeFile>readme.md</PackageReadmeFile>
     <PackageLicenseExpression>MIT</PackageLicenseExpression>
     <PackageRequireLicenseAcceptance>True</PackageRequireLicenseAcceptance>
-    <PackageReleaseNotes>Upgrade to .NET 10</PackageReleaseNotes>
+    <PackageReleaseNotes>nuget / security updates</PackageReleaseNotes>
   </PropertyGroup>
 
   <ItemGroup>
@@ -35,8 +35,8 @@
 
   <ItemGroup>
     <PackageReference Include="Boxed.Mapping" Version="7.0.0" />
-    <PackageReference Include="CqrsLite" Version="1.35.1" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.0" />
+    <PackageReference Include="CqrsLite" Version="1.36.1" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Relational" Version="10.0.16" />
   </ItemGroup>
 
   <ItemGroup>
