@@ -13,7 +13,6 @@
     <IsPackable>false</IsPackable>
     <AssemblyVersion>1.0.43.1055</AssemblyVersion>
     <FileVersion>1.0.43.1055</FileVersion>
-    <UseMicrosoftTestingPlatform>true</UseMicrosoftTestingPlatform>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
