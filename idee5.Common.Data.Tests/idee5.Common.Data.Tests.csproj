@@ -14,6 +14,7 @@
     <AssemblyVersion>1.0.43.1055</AssemblyVersion>
     <FileVersion>1.0.43.1055</FileVersion>
     <UseMicrosoftTestingPlatform>true</UseMicrosoftTestingPlatform>
+    <EnableMSTestRunner>true</EnableMSTestRunner>
   </PropertyGroup>
 
   <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|AnyCPU'">
